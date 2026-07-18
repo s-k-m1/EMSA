@@ -1,7 +1,5 @@
 @extends('layouts.app')
-
 @section('title', 'Record Attendance')
-
 @section('content')
 <div class="row justify-content-center">
     <div class="col-lg-6">
@@ -15,7 +13,7 @@
                         <select name="employee_id" class="form-select @error('employee_id') is-invalid @enderror" required>
                             <option value="">Select Employee</option>
                             @foreach($employees as $emp)
-                                <option value="{{ $emp->id }}" @selected(old('employee_id') == $emp->id)>{{ $emp->user->name }} ({{ $emp->employee_code }})</option>
+                               <option value="{{ $emp->id }}" @selected(old('employee_id') == $emp->id)>{{ $emp->user?->name ?? 'Unknown User' }} ({{ $emp->employee_code ?? 'N/A' }})</option>
                             @endforeach
                         </select>
                         @error('employee_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
@@ -57,3 +55,4 @@
     </div>
 </div>
 @endsection
+

@@ -37,10 +37,10 @@
                     <tr>
                         <td>
                             <div class="d-flex align-items-center gap-2">
-                                <div class="user-avatar" style="width:36px;height:36px">{{ strtoupper(substr($employee->user->name, 0, 1)) }}</div>
+                                <div class="user-avatar" style="width:36px;height:36px">{{ strtoupper(substr($employee->user?->name ?? 'U', 0, 1)) }}</div>
                                 <div>
-                                    <div class="fw-semibold">{{ $employee->user->name }}</div>
-                                    <div class="text-muted small">{{ $employee->user->email }}</div>
+                                    <div class="fw-semibold">{{ $employee->user?->name ?? 'Unknown User' }}</div>
+                                    <div class="text-muted small">{{ $employee->user?->email ?? 'N/A' }}</div>
                                 </div>
                             </div>
                         </td>

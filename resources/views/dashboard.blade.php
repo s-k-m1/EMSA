@@ -155,9 +155,12 @@
                             <tr>
                                 <td>
                                     <div class="d-flex align-items-center gap-2">
-                                        <div class="user-avatar" style="width:32px;height:32px;font-size:0.75rem">{{ strtoupper(substr($leave->employee->user->name, 0, 1)) }}</div>
-                                        <div><div class="fw-semibold small">{{ $leave->employee->user->name }}</div><div class="text-muted" style="font-size:0.75rem">{{ $leave->employee->department?->name ?? 'N/A' }}</div></div>
+                                        <div class="user-avatar" style="width:32px;height:32px;font-size:0.75rem">{{ strtoupper(substr($leave->employee?->user?->name ?? 'U', 0, 1)) }}</div>
+                                        <div>
+                                        <div class="fw-semibold small">{{ $leave->employee?->user?->name ?? 'Unknown User' }}</div><div class="text-muted" style="font-size:0.75rem">{{ $leave->employee?->department?->name ?? 'N/A' }}
                                     </div>
+</div>
+                                </div>
                                 </td>
                                 <td class="text-capitalize">{{ $leave->leave_type }}</td>
                                 <td class="small">{{ $leave->start_date->format('M d') }} - {{ $leave->end_date->format('M d') }}</td>
@@ -185,8 +188,8 @@
                             <tr>
                                 <td>
                                     <div class="d-flex align-items-center gap-2">
-                                        <div class="user-avatar" style="width:32px;height:32px;font-size:0.75rem">{{ strtoupper(substr($employee->user->name, 0, 1)) }}</div>
-                                        <div><div class="fw-semibold small">{{ $employee->user->name }}</div><div class="text-muted" style="font-size:0.75rem">{{ $employee->employee_code }}</div></div>
+                                        <div class="user-avatar" style="width:32px;height:32px;font-size:0.75rem">{{ strtoupper(substr($employee->user?->name ?? 'U', 0, 1)) }}</div>
+                                        <div><div class="fw-semibold small">{{ $employee->user?->name ?? 'Unknown User' }}</div><div class="text-muted" style="font-size:0.75rem">{{ $employee->employee_code }}</div></div>
                                     </div>
                                 </td>
                                 <td class="small">{{ $employee->department?->name ?? 'N/A' }}</td>
